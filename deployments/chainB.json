@@ -1,0 +1,16 @@
+{
+  "network": "BridgeChaos Chain B",
+  "chainId": 31338,
+  "deployer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "relayer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "vulnerable": {
+    "tokenAddress": "0x8464135c8f25da09e49bc8782676a84730c318bc",
+    "bridgeAddress": "0x948b3c65b89df0b4894abe91e6d02fe579834f8f",
+    "sourceBridgeAddress": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9"
+  },
+  "secure": {
+    "tokenAddress": "0x71c95911e9a5d330f4d621842ec243ee1343292e",
+    "bridgeAddress": "0x712516e61c8b383df4a63cfe83d7701bce54b03e",
+    "sourceBridgeAddress": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9"
+  }
+}

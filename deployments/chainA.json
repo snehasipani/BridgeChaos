@@ -1,0 +1,14 @@
+{
+  "network": "BridgeChaos Chain A",
+  "chainId": 31337,
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "tokenAddress": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+  "sourceBridgeAddress": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+  "destinationChainId": 31338,
+  "destinationBridgeAddress": null,
+  "tokenDeploymentTransaction": "0xf629f8d3b013861787b18e9e65ff00654011269ac18ae71d36d84bc4f45f1873",
+  "sourceBridgeDeploymentTransaction": "0x0c3b618e86af0d9e732f48e6781f826372cbc762c7a635cc179dd18536f2aea6",
+  "secureSourceBridgeAddress": "0xdc64a140aa3e981100a9beca4e685f962f0cf6c9",
+  "vulnerableDestinationBridgeAddress": "0x948b3c65b89df0b4894abe91e6d02fe579834f8f",
+  "secureDestinationBridgeAddress": "0x712516e61c8b383df4a63cfe83d7701bce54b03e"
+}

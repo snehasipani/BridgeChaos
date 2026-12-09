@@ -5,14 +5,16 @@ pragma solidity ^0.8.28;
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
-contract SourceBridge is ReentrancyGuard {
+contract SourceBridge is ReentrancyGuard,Ownable {
     using SafeERC20 for IERC20;
     error InvalidTokenAddress();
 error InvalidDestinationBridge();
 error SameChainNotAllowed();
 error InvalidRecipient();
 error ZeroAmount();
+error DestinationBridgeAlreadyConfigured();
 
     struct Message {
         bytes32 messageId;
@@ -29,7 +31,7 @@ error ZeroAmount();
     IERC20 public immutable token;
 
     uint256 public immutable destinationChainId;
-    address public immutable destinationBridge;
+    address public  destinationBridge;
 
     // Each sender has an independent nonce sequence.
     mapping(address => uint256) public nonces;
@@ -46,17 +48,14 @@ error ZeroAmount();
         uint256 nonce
     );
 
- constructor(
+constructor(
     address tokenAddress,
     uint256 destinationChainId_,
     address destinationBridge_
-) {
+) Ownable(msg.sender) {
+
     if (tokenAddress == address(0)) {
         revert InvalidTokenAddress();
-    }
-
-    if (destinationBridge_ == address(0)) {
-        revert InvalidDestinationBridge();
     }
 
     if (destinationChainId_ == block.chainid) {
@@ -65,6 +64,20 @@ error ZeroAmount();
 
     token = IERC20(tokenAddress);
     destinationChainId = destinationChainId_;
+    destinationBridge = destinationBridge_;
+}
+
+function setDestinationBridge(
+    address destinationBridge_
+) external onlyOwner {
+    if (destinationBridge != address(0)) {
+        revert DestinationBridgeAlreadyConfigured();
+    }
+
+    if (destinationBridge_ == address(0)) {
+        revert InvalidDestinationBridge();
+    }
+
     destinationBridge = destinationBridge_;
 }
 

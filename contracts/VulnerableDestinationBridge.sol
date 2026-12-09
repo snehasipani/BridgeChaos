@@ -84,6 +84,23 @@ contract VulnerableDestinationBridge {
 
         // INTENTIONALLY VULNERABLE:
         // There is no processed-message or used-nonce check.
+        bytes32 expectedMessageId = keccak256(
+    abi.encode(
+        message.sourceChainId,
+        message.sourceBridge,
+        message.destinationChainId,
+        message.destinationBridge,
+        message.sender,
+        message.recipient,
+        message.amount,
+        message.nonce
+    )
+);
+
+require(
+    message.messageId == expectedMessageId,
+    "Invalid message ID"
+);
 
         token.mint(message.recipient, message.amount);
 
